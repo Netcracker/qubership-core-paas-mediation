@@ -9,7 +9,7 @@ require (
 	github.com/golang/mock v1.6.0
 	github.com/knadh/koanf/providers/confmap v1.0.1
 	github.com/netcracker/qubership-core-lib-go-actuator-common/v2 v2.13.0
-	github.com/netcracker/qubership-core-lib-go-fiber-server-utils/v3 v3.0.0-20261208155444-8b91bb530c3c
+	github.com/netcracker/qubership-core-lib-go-fiber-server-utils/v3 v3.0.0-20261210061849-3f5aa0729a89
 	github.com/netcracker/qubership-core-lib-go-paas-mediation-client/v8 v8.11.0
 	github.com/netcracker/qubership-core-lib-go-rest-utils/v2 v2.12.1-0.20261207111447-d229f66fc698
 	github.com/netcracker/qubership-core-lib-go/v3 v3.16.0
