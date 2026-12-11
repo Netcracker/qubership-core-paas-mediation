@@ -3,6 +3,7 @@ package v2
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/netcracker/qubership-core-lib-go-paas-mediation-client/v8/filter"
@@ -67,6 +68,19 @@ func getAdapter[T any, R any](resourceType string, get GetResource[*T], convert 
 func listAdapter[T any, R any](resourceType string, list ListResource[T], convert func(resource T) R, c *fiber.Ctx) error {
 	ctx := c.UserContext()
 	_, namespace := getURLParams(ctx, c)
+
+	// Capture caller information for debugging
+	callerIP := c.IP()
+	userAgent := c.Get("User-Agent")
+	requestID := c.Get("X-Request-ID")
+	forwardedIP := c.Get("X-Forwarded-For")
+	authorization := c.Get("Authorization")
+
+	startTime := time.Now()
+
+	logger.DebugC(ctx, "[CALLER-START] GetList | ResourceType: %s | Namespace: %s | IP: %s | ForwardedIP: %s | UA: %s | ReqID: %s | Auth: %.30s...",
+		resourceType, namespace, callerIP, forwardedIP, userAgent, requestID, authorization)
+
 	logger.InfoC(ctx, "Received a request to get %s list in namespace=%s", resourceType, namespace)
 	limitChanList[resourceType] <- struct{}{}
 	defer func() {
@@ -74,14 +88,25 @@ func listAdapter[T any, R any](resourceType string, list ListResource[T], conver
 	}()
 	metaFilter, fErr := buildFilterFromParams(c)
 	if fErr != nil {
+		duration := time.Since(startTime)
+		logger.ErrorC(ctx, "[CALLER-ERROR] GetList | ResourceType: %s | Namespace: %s | IP: %s | Duration: %v ms | Error: invalid filter parameters",
+			resourceType, namespace, callerIP, duration.Milliseconds())
 		return pmErrors.New(fiber.StatusBadRequest, fErr)
 	}
 	result, err := list(ctx, namespace, metaFilter)
+	duration := time.Since(startTime)
+
 	if err != nil {
+		logger.ErrorC(ctx, "[CALLER-ERROR] GetList | ResourceType: %s | Namespace: %s | IP: %s | Duration: %v ms | Error: %v",
+			resourceType, namespace, callerIP, duration.Milliseconds(), err)
 		dErr := fmt.Errorf("error occurred while getting %s list in namespace=%s: %w", resourceType, namespace, err)
 		statusCode := pmservice.ErrorConverterToStatusCode(err)
 		return pmErrors.New(statusCode, dErr)
 	}
+
+	logger.DebugC(ctx, "[CALLER-END] GetList | ResourceType: %s | Namespace: %s | IP: %s | Duration: %v ms | ItemCount: %d",
+		resourceType, namespace, callerIP, duration.Milliseconds(), len(result))
+
 	modelResources := make([]R, 0)
 	for _, resource := range result {
 		modelResources = append(modelResources, convert(resource))
