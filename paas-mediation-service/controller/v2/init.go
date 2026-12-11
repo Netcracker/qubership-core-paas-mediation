@@ -23,6 +23,7 @@ func SetupRoutes(app *fiber.App,
 	wsContr := WsController{Platform: platformService, Features: features}
 
 	app.Route("/api/v2", func(api fiber.Router) {
+		api.Get("/health-ready", httpContr.GetHealthReady)
 		api.Get("/namespaces", httpContr.GetNamespaces)
 		api.Route("/namespaces/:namespace", func(api fiber.Router) {
 			api.Route("/configmaps", func(configmaps fiber.Router) {
