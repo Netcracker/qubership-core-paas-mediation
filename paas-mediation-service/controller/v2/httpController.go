@@ -423,6 +423,32 @@ func parseFilterParam(c fiber.Ctx, paramName string) (map[string]string, error) 
 	return result, nil
 }
 
+// GetHealthReady godoc
+//
+// @Summary Health check endpoint for tenant-manager
+// @Description Returns service health status by checking bad routes list
+// @Tags api version info
+// @ID v2-health-ready
+// @Produce  json
+// @Success 200 {object} map[string]interface{}
+// @Router /api/v2/health-ready [get]
+func (ctr *HttpController) GetHealthReady(c fiber.Ctx) error {
+	logger.Info("Request to /health-ready endpoint check initiated")
+	ctx := c.Context()
+	badRoutes, err := ctr.Platform.GetBadRouteLists(ctx)
+
+	if err != nil {
+		logger.ErrorC(ctx, "An error occurred while getting bad routes: %+v", err)
+	}
+
+	return c.Status(fiber.StatusOK).JSON(map[string]interface{}{
+		"status": "UP",
+		"details": map[string]interface{}{
+			"badRoutes": badRoutes,
+		},
+	}, fiber.MIMEApplicationJSON)
+}
+
 func respondWithErrorGatewayApiRoutesDisabled(c fiber.Ctx) error {
 	ctx := c.Context()
 	return respondWithError(ctx, c, fiber.StatusNotFound, "Gateway API routes observing is disabled")
