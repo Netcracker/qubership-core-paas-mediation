@@ -365,6 +365,30 @@ func Test_RestartDeployment(t *testing.T) {
 	}
 }
 
+func Test_GetHealthReady(t *testing.T) {
+	initTestConfig()
+	badRoutes := map[string][]string{"test-namespace": {"route-1", "route-2"}}
+	tests := []*testCase{
+		{
+			rest:     r{"GET", url("/api/v2/health-ready"), 200},
+			respBody: map[string]interface{}{"status": "UP", "details": map[string]interface{}{"badRoutes": badRoutes}},
+			mock: func(srv *service.MockPlatformService) {
+				srv.EXPECT().GetBadRouteLists(gomock.Any()).Return(badRoutes, nil)
+			},
+		},
+		{
+			rest:     r{"GET", url("/api/v2/health-ready"), 200},
+			respBody: map[string]interface{}{"status": "UP", "details": map[string]interface{}{"badRoutes": nil}},
+			mock: func(srv *service.MockPlatformService) {
+				srv.EXPECT().GetBadRouteLists(gomock.Any()).Return(nil, errors.New("test error"))
+			},
+		},
+	}
+	for _, tc := range tests {
+		runTestCase(t, tc)
+	}
+}
+
 func Test_Swagger(t *testing.T) {
 	tests := []*testCase{
 		{
