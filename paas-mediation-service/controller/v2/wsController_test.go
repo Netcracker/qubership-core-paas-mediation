@@ -278,3 +278,32 @@ func Test_WatchGatewayApiRoutes_FeatureDisabled(t *testing.T) {
 		runTestCase(t, tc)
 	}
 }
+
+// The rollout watch keeps the namespace after the HTTP handler has returned, and Fiber only guarantees that the value
+// returned by Params is valid inside the handler: the request context is pooled, and the next request refills it.
+func TestWsControllerGetNamespaceSurvivesCtxReuse(t *testing.T) {
+	controller := &WsController{}
+	var captured string
+
+	app := fiber.New(fiber.Config{DisableStartupMessage: true})
+	app.Get("/api/v2/paas-mediation/namespaces/:namespace/deployments", func(c *fiber.Ctx) error {
+		captured = controller.getNamespace(c)
+		return c.SendStatus(fiber.StatusOK)
+	})
+	app.Get("/api/v2/paas-mediation/namespaces/:namespace/routes", func(c *fiber.Ctx) error {
+		return c.SendStatus(fiber.StatusOK)
+	})
+
+	handler := app.Handler()
+	fctx := &fasthttp.RequestCtx{}
+
+	// the namespace is captured here and used by the watch long after this request is answered
+	fctx.Request.SetRequestURI("/api/v2/paas-mediation/namespaces/namespace-1/deployments")
+	handler(fctx)
+
+	// the next request takes the same context from the pool and refills it
+	fctx.Request.SetRequestURI("/api/v2/paas-mediation/namespaces/namespace-2/routes")
+	handler(fctx)
+
+	assert.Equal(t, "namespace-1", captured)
+}
