@@ -237,7 +237,9 @@ func handleAsCloseControlMessage(ctx context.Context, out watch.ApiEvent, webSoc
 }
 
 func (*WsController) getNamespace(c *fiber.Ctx) string {
-	return c.Params(ParamNamespace)
+	// the watch outlives this handler, and Fiber only guarantees that the value returned by Params is valid inside
+	// the handler: the request context is pooled and refilled by the next request, so the value has to be copied
+	return strings.Clone(c.Params(ParamNamespace))
 }
 
 func convertToByte(body interface{}) ([]byte, error) {
