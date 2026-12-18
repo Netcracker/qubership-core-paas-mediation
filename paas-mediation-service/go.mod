@@ -15,7 +15,7 @@ require (
 	github.com/netcracker/qubership-core-lib-go/v3 v3.16.1
 	github.com/stretchr/testify v1.12.1
 	github.com/swaggo/swag v1.16.6
-	github.com/valyala/fasthttp v1.82.0
+	github.com/valyala/fasthttp v1.83.0
 	go.uber.org/mock v0.6.0
 	golang.org/x/net v0.65.0
 	k8s.io/api v0.37.4
