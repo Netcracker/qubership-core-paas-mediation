@@ -10,7 +10,7 @@ require (
 	github.com/knadh/koanf/providers/confmap v1.0.1
 	github.com/netcracker/qubership-core-lib-go-actuator-common/v2 v2.13.3
 	github.com/netcracker/qubership-core-lib-go-fiber-server-utils/v2 v2.12.0
-	github.com/netcracker/qubership-core-lib-go-paas-mediation-client/v8 v8.11.2
+	github.com/netcracker/qubership-core-lib-go-paas-mediation-client/v8 v8.11.3
 	github.com/netcracker/qubership-core-lib-go-rest-utils/v2 v2.13.2
 	github.com/netcracker/qubership-core-lib-go/v3 v3.16.3
 	github.com/stretchr/testify v1.12.1
@@ -88,10 +88,10 @@ require (
 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
 	github.com/molecule-man/go-brrr v1.3.2-0.20261101111244-7f3bd1ff320b // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
-	github.com/netcracker/qubership-core-lib-go-bg-state-monitor/v2 v2.8.2 // indirect
+	github.com/netcracker/qubership-core-lib-go-bg-state-monitor/v2 v2.8.3 // indirect
 	github.com/netcracker/qubership-core-lib-go-error-handling/v3 v3.8.1 // indirect
-	github.com/openshift/api v0.0.0-20261217231624-38395b121464 // indirect
-	github.com/openshift/client-go v0.0.0-20261216162715-8f0f78473d9b // indirect
+	github.com/openshift/api v0.0.0-20261222181903-40a487067b99 // indirect
+	github.com/openshift/client-go v0.0.0-20261218164314-e5b10d028de2 // indirect
 	github.com/openzipkin/zipkin-go v0.4.3 // indirect
 	github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
