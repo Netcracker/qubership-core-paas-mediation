@@ -8,11 +8,11 @@ require (
 	github.com/gofiber/fiber/v2 v2.52.16
 	github.com/golang/mock v1.6.0
 	github.com/knadh/koanf/providers/confmap v1.0.1
-	github.com/netcracker/qubership-core-lib-go-actuator-common/v2 v2.13.2
+	github.com/netcracker/qubership-core-lib-go-actuator-common/v2 v2.13.3
 	github.com/netcracker/qubership-core-lib-go-fiber-server-utils/v2 v2.12.0
 	github.com/netcracker/qubership-core-lib-go-paas-mediation-client/v8 v8.11.2
-	github.com/netcracker/qubership-core-lib-go-rest-utils/v2 v2.13.1
-	github.com/netcracker/qubership-core-lib-go/v3 v3.16.2
+	github.com/netcracker/qubership-core-lib-go-rest-utils/v2 v2.13.2
+	github.com/netcracker/qubership-core-lib-go/v3 v3.16.3
 	github.com/stretchr/testify v1.12.1
 	github.com/swaggo/swag v1.16.6
 	github.com/valyala/fasthttp v1.85.0
